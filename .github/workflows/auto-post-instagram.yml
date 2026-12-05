@@ -1,0 +1,43 @@
+name: Auto-Post Instagram Carousel
+
+on:
+  schedule:
+    # Runs daily at 09:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      post_date:
+        description: "Optional date folder (YYYY-MM-DD). Leave empty for today (IST)."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish today's carousel via Windsor MCP
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          POST_DATE: ${{ github.event.inputs.post_date }}
+        run: python .github/scripts/publish_carousel.py
+
+      - name: Commit .posted marker
+        run: |
+          if [ -n "$(git status --porcelain antigravity-posts)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add antigravity-posts/**/.posted
+            git commit -m "Mark Instagram carousel as posted"
+            git push
+          fi
