@@ -25,7 +25,7 @@ from pathlib import Path
 IST = timezone(timedelta(hours=5, minutes=30))
 REPO = os.environ.get("GITHUB_REPOSITORY", "samuls/ramadastatva-media")
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
-GRAPH = os.environ.get("IG_GRAPH_BASE", "https://graph.instagram.com/v21.0").rstrip("/")
+GRAPH = os.environ.get("IG_GRAPH_BASE", "https://graph.instagram.com/v26.0").rstrip("/")
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 USER_ID = os.environ.get("IG_USER_ID", "").strip()
 ENABLED = os.environ.get("AUTOPOST_ENABLED", "").strip().lower() == "true"
