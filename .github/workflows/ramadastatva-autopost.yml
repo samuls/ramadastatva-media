@@ -1,0 +1,39 @@
+name: ramadastatva carousel auto-post
+
+# Separate from auto-post-instagram.yml (antigravity-posts). This workflow only
+# reads autopost/schedule.json and never commits to the repo.
+
+on:
+  schedule:
+    # every 30 minutes (UTC); posts whose IST time has arrived are published
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_date:
+        description: "Post this date's entry now (YYYY-MM-DD). Leave empty for normal run."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ramadastatva-autopost
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish due carousel
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_BASE: ${{ vars.IG_GRAPH_BASE }}
+          AUTOPOST_ENABLED: ${{ vars.RAMADASTATVA_AUTOPOST }}
+          FORCE_DATE: ${{ github.event.inputs.force_date }}
+        run: python .github/scripts/ramadastatva_autopost.py

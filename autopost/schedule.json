@@ -1,0 +1,166 @@
+{
+ "_note": "@ramadastatva auto-post schedule (IST). Read by .github/workflows/ramadastatva-autopost.yml. Add a new entry per post; folder = path in this repo.",
+ "posts": [
+  {
+   "date": "2026-12-09",
+   "time": "11:00",
+   "topic": "श्लोक ४",
+   "folder": "2026-12-09/shlok04_carousel",
+   "slides": [
+    "shlok04_slide1.jpg",
+    "shlok04_slide2.jpg",
+    "shlok04_slide3.jpg",
+    "shlok04_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "time": "11:00",
+   "topic": "श्लोक १५",
+   "folder": "2026-12-10/shlok15_carousel",
+   "slides": [
+    "shlok15_slide1.jpg",
+    "shlok15_slide2.jpg",
+    "shlok15_slide3.jpg",
+    "shlok15_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "11:00",
+   "topic": "श्लोक १६",
+   "folder": "2026-12-11/shlok16_carousel",
+   "slides": [
+    "shlok16_slide1.jpg",
+    "shlok16_slide2.jpg",
+    "shlok16_slide3.jpg",
+    "shlok16_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "11:00",
+   "topic": "श्लोक १७",
+   "folder": "2026-12-12/shlok17_carousel",
+   "slides": [
+    "shlok17_slide1.jpg",
+    "shlok17_slide2.jpg",
+    "shlok17_slide3.jpg",
+    "shlok17_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "time": "11:00",
+   "topic": "श्लोक १८",
+   "folder": "2026-12-13/shlok18_carousel",
+   "slides": [
+    "shlok18_slide1.jpg",
+    "shlok18_slide2.jpg",
+    "shlok18_slide3.jpg",
+    "shlok18_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "time": "11:00",
+   "topic": "श्लोक १९",
+   "folder": "2026-12-14/shlok19_carousel",
+   "slides": [
+    "shlok19_slide1.jpg",
+    "shlok19_slide2.jpg",
+    "shlok19_slide3.jpg",
+    "shlok19_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "time": "11:00",
+   "topic": "श्लोक २०",
+   "folder": "2026-12-15/shlok20_carousel",
+   "slides": [
+    "shlok20_slide1.jpg",
+    "shlok20_slide2.jpg",
+    "shlok20_slide3.jpg",
+    "shlok20_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "time": "11:00",
+   "topic": "अपेक्षा",
+   "folder": "2026-12-09/apeksha_carousel",
+   "slides": [
+    "apeksha_slide1.jpg",
+    "apeksha_slide2.jpg",
+    "apeksha_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "time": "11:00",
+   "topic": "आपलं माणूस चुकलं तर",
+   "folder": "2026-12-10/aaplamanus_carousel",
+   "slides": [
+    "aaplamanus_slide1.jpg",
+    "aaplamanus_slide2.jpg",
+    "aaplamanus_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "time": "11:00",
+   "topic": "तुलना",
+   "folder": "2026-12-11/tulana_carousel",
+   "slides": [
+    "tulana_slide1.jpg",
+    "tulana_slide2.jpg",
+    "tulana_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "11:00",
+   "topic": "संत-गुरू",
+   "folder": "2026-12-12/santguru_carousel",
+   "slides": [
+    "santguru_slide1.jpg",
+    "santguru_slide2.jpg",
+    "santguru_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "11:00",
+   "topic": "भ्रम",
+   "folder": "2026-12-13/bhram_carousel",
+   "slides": [
+    "bhram_slide1.jpg",
+    "bhram_slide2.jpg",
+    "bhram_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "11:00",
+   "topic": "अहंकार",
+   "folder": "2026-12-14/ahankar_carousel",
+   "slides": [
+    "ahankar_slide1.jpg",
+    "ahankar_slide2.jpg",
+    "ahankar_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "time": "11:00",
+   "topic": "सकाळ",
+   "folder": "2026-12-15/sakal_carousel",
+   "slides": [
+    "sakal_slide1.jpg",
+    "sakal_slide2.jpg",
+    "sakal_slide3.jpg"
+   ]
+  }
+ ]
+}
