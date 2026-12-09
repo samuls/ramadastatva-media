@@ -1,0 +1,28 @@
+{
+  "published_at_utc": "2026-12-09T13:46:09.250158+00:00",
+  "post_date": "2026-12-09",
+  "image_urls": [
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-09/slide_01.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-09/slide_02.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-09/slide_03.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-09/slide_04.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-09/slide_05.jpg"
+  ],
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "text": "Published carousel post with 5 items to Instagram account 17841403896270316. Media id: 17964115683080293.",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "Published carousel post with 5 items to Instagram account 17841403896270316. Media id: 17964115683080293."
+    }
+  }
+}
