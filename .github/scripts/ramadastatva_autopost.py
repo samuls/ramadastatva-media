@@ -114,6 +114,7 @@ def main() -> int:
     if not TOKEN or not USER_ID:
         print("Secrets IG_ACCESS_TOKEN / IG_USER_ID are not set yet. Nothing to do.")
         return 0
+    print(f"Mode: {'LIVE (will publish)' if ENABLED else 'DRY RUN (RAMADASTATVA_AUTOPOST not true)'}")
     sched = json.loads(Path("autopost/schedule.json").read_text(encoding="utf-8"))
     now = datetime.now(IST)
     due = []
