@@ -52,81 +52,106 @@
   {
    "date": "2026-12-13",
    "time": "11:00",
-   "topic": "श्लोक १८",
-   "folder": "2026-12-13/shlok18_carousel",
+   "topic": "अपेक्षा (श्लोक १८)",
+   "folder": "2026-12-13/apeksha18_carousel",
    "slides": [
-    "shlok18_slide1.jpg",
-    "shlok18_slide2.jpg",
-    "shlok18_slide3.jpg",
-    "shlok18_slide4.jpg"
+    "apeksha18_slide1.jpg",
+    "apeksha18_slide2.jpg",
+    "apeksha18_slide3.jpg",
+    "apeksha18_slide4.jpg",
+    "apeksha18_slide5.jpg",
+    "apeksha18_slide6.jpg",
+    "apeksha18_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-14",
    "time": "11:00",
-   "topic": "श्लोक १९",
-   "folder": "2026-12-14/shlok19_carousel",
+   "topic": "तुलना (श्लोक ११)",
+   "folder": "2026-12-14/tulana11_carousel",
    "slides": [
-    "shlok19_slide1.jpg",
-    "shlok19_slide2.jpg",
-    "shlok19_slide3.jpg",
-    "shlok19_slide4.jpg"
+    "tulana11_slide1.jpg",
+    "tulana11_slide2.jpg",
+    "tulana11_slide3.jpg",
+    "tulana11_slide4.jpg",
+    "tulana11_slide5.jpg",
+    "tulana11_slide6.jpg",
+    "tulana11_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-15",
    "time": "11:00",
-   "topic": "श्लोक २०",
-   "folder": "2026-12-15/shlok20_carousel",
+   "topic": "सत्य (श्लोक १९)",
+   "folder": "2026-12-15/satya19_carousel",
    "slides": [
-    "shlok20_slide1.jpg",
-    "shlok20_slide2.jpg",
-    "shlok20_slide3.jpg",
-    "shlok20_slide4.jpg"
+    "satya19_slide1.jpg",
+    "satya19_slide2.jpg",
+    "satya19_slide3.jpg",
+    "satya19_slide4.jpg",
+    "satya19_slide5.jpg",
+    "satya19_slide6.jpg",
+    "satya19_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-16",
    "time": "11:00",
-   "topic": "अपेक्षा",
-   "folder": "2026-12-09/apeksha_carousel",
+   "topic": "उत्तमलक्षण (दासबोध २.२)",
+   "folder": "2026-12-16/uttamlakshan_carousel",
    "slides": [
-    "apeksha_slide1.jpg",
-    "apeksha_slide2.jpg",
-    "apeksha_slide3.jpg"
+    "uttamlakshan_slide1.jpg",
+    "uttamlakshan_slide2.jpg",
+    "uttamlakshan_slide3.jpg",
+    "uttamlakshan_slide4.jpg",
+    "uttamlakshan_slide5.jpg",
+    "uttamlakshan_slide6.jpg",
+    "uttamlakshan_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-17",
    "time": "11:00",
-   "topic": "आपलं माणूस चुकलं तर",
-   "folder": "2026-12-10/aaplamanus_carousel",
+   "topic": "चिंता (श्लोक १२)",
+   "folder": "2026-12-17/chinta12_carousel",
    "slides": [
-    "aaplamanus_slide1.jpg",
-    "aaplamanus_slide2.jpg",
-    "aaplamanus_slide3.jpg"
+    "chinta12_slide1.jpg",
+    "chinta12_slide2.jpg",
+    "chinta12_slide3.jpg",
+    "chinta12_slide4.jpg",
+    "chinta12_slide5.jpg",
+    "chinta12_slide6.jpg",
+    "chinta12_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-18",
    "time": "11:00",
-   "topic": "तुलना",
-   "folder": "2026-12-11/tulana_carousel",
+   "topic": "मनःशांतीचे ४ उपाय",
+   "folder": "2026-12-18/upay4_carousel",
    "slides": [
-    "tulana_slide1.jpg",
-    "tulana_slide2.jpg",
-    "tulana_slide3.jpg"
+    "upay4_slide1.jpg",
+    "upay4_slide2.jpg",
+    "upay4_slide3.jpg",
+    "upay4_slide4.jpg",
+    "upay4_slide5.jpg",
+    "upay4_slide6.jpg",
+    "upay4_slide7.jpg"
    ]
   },
   {
    "date": "2026-12-19",
    "time": "11:00",
-   "topic": "संत-गुरू",
-   "folder": "2026-12-12/santguru_carousel",
+   "topic": "आळस आणि प्रयत्न (दासबोध २.२.१४)",
+   "folder": "2026-12-19/prayatna_carousel",
    "slides": [
-    "santguru_slide1.jpg",
-    "santguru_slide2.jpg",
-    "santguru_slide3.jpg"
+    "prayatna_slide1.jpg",
+    "prayatna_slide2.jpg",
+    "prayatna_slide3.jpg",
+    "prayatna_slide4.jpg",
+    "prayatna_slide5.jpg",
+    "prayatna_slide6.jpg",
+    "prayatna_slide7.jpg"
    ]
   },
   {
@@ -160,6 +185,40 @@
     "sakal_slide1.jpg",
     "sakal_slide2.jpg",
     "sakal_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "11:00",
+   "topic": "श्लोक २०",
+   "folder": "2026-12-15/shlok20_carousel",
+   "slides": [
+    "shlok20_slide1.jpg",
+    "shlok20_slide2.jpg",
+    "shlok20_slide3.jpg",
+    "shlok20_slide4.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "time": "11:00",
+   "topic": "आपलं माणूस चुकलं तर",
+   "folder": "2026-12-10/aaplamanus_carousel",
+   "slides": [
+    "aaplamanus_slide1.jpg",
+    "aaplamanus_slide2.jpg",
+    "aaplamanus_slide3.jpg"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "time": "11:00",
+   "topic": "संत-गुरू",
+   "folder": "2026-12-12/santguru_carousel",
+   "slides": [
+    "santguru_slide1.jpg",
+    "santguru_slide2.jpg",
+    "santguru_slide3.jpg"
    ]
   }
  ]
