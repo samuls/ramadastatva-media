@@ -428,13 +428,13 @@
     {
       "date": "2027-01-12",
       "time": "11:00",
-      "topic": "db1_3_3",
-      "folder": "2027-01-12/db1_3_3_carousel",
+      "topic": "db1_4_26",
+      "folder": "2027-01-12/db1_4_26_carousel",
       "slides": [
-        "db1_3_3_slide1.jpg",
-        "db1_3_3_slide2.jpg",
-        "db1_3_3_slide3.jpg",
-        "db1_3_3_slide4.jpg"
+        "db1_4_26_slide1.jpg",
+        "db1_4_26_slide2.jpg",
+        "db1_4_26_slide3.jpg",
+        "db1_4_26_slide4.jpg"
       ]
     },
     {
@@ -452,37 +452,37 @@
     {
       "date": "2027-01-14",
       "time": "11:00",
-      "topic": "db1_3_12",
-      "folder": "2027-01-14/db1_3_12_carousel",
-      "slides": [
-        "db1_3_12_slide1.jpg",
-        "db1_3_12_slide2.jpg",
-        "db1_3_12_slide3.jpg",
-        "db1_3_12_slide4.jpg"
-      ]
-    },
-    {
-      "date": "2027-01-15",
-      "time": "11:00",
-      "topic": "shlok31",
-      "folder": "2027-01-15/shlok31_carousel",
-      "slides": [
-        "shlok31_slide1.jpg",
-        "shlok31_slide2.jpg",
-        "shlok31_slide3.jpg",
-        "shlok31_slide4.jpg"
-      ]
-    },
-    {
-      "date": "2027-01-16",
-      "time": "11:00",
       "topic": "db1_3_14",
-      "folder": "2027-01-16/db1_3_14_carousel",
+      "folder": "2027-01-14/db1_3_14_carousel",
       "slides": [
         "db1_3_14_slide1.jpg",
         "db1_3_14_slide2.jpg",
         "db1_3_14_slide3.jpg",
         "db1_3_14_slide4.jpg"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "time": "11:00",
+      "topic": "shlok37",
+      "folder": "2027-01-15/shlok37_carousel",
+      "slides": [
+        "shlok37_slide1.jpg",
+        "shlok37_slide2.jpg",
+        "shlok37_slide3.jpg",
+        "shlok37_slide4.jpg"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "time": "11:00",
+      "topic": "db1_3_12",
+      "folder": "2027-01-16/db1_3_12_carousel",
+      "slides": [
+        "db1_3_12_slide1.jpg",
+        "db1_3_12_slide2.jpg",
+        "db1_3_12_slide3.jpg",
+        "db1_3_12_slide4.jpg"
       ]
     },
     {
@@ -560,13 +560,13 @@
     {
       "date": "2027-01-23",
       "time": "11:00",
-      "topic": "shlok37",
-      "folder": "2027-01-23/shlok37_carousel",
+      "topic": "shlok31",
+      "folder": "2027-01-23/shlok31_carousel",
       "slides": [
-        "shlok37_slide1.jpg",
-        "shlok37_slide2.jpg",
-        "shlok37_slide3.jpg",
-        "shlok37_slide4.jpg"
+        "shlok31_slide1.jpg",
+        "shlok31_slide2.jpg",
+        "shlok31_slide3.jpg",
+        "shlok31_slide4.jpg"
       ]
     },
     {
@@ -596,13 +596,13 @@
     {
       "date": "2027-01-26",
       "time": "11:00",
-      "topic": "db1_4_26",
-      "folder": "2027-01-26/db1_4_26_carousel",
+      "topic": "db1_3_3",
+      "folder": "2027-01-26/db1_3_3_carousel",
       "slides": [
-        "db1_4_26_slide1.jpg",
-        "db1_4_26_slide2.jpg",
-        "db1_4_26_slide3.jpg",
-        "db1_4_26_slide4.jpg"
+        "db1_3_3_slide1.jpg",
+        "db1_3_3_slide2.jpg",
+        "db1_3_3_slide3.jpg",
+        "db1_3_3_slide4.jpg"
       ]
     },
     {
