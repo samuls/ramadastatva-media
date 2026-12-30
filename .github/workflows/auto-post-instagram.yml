@@ -1,43 +1,89 @@
 name: Auto-Post Instagram Carousel
 
+# @samadhan.nirali: publishes antigravity-posts/<date>/ (carousel or reel.mp4)
+# at 7:00 PM IST. GitHub often starts scheduled runs hours late, so several runs
+# are planned: an early one waits until 7 PM, a late one catches up.
+
 on:
   schedule:
-    # Runs daily at 09:00 AM IST (03:30 UTC)
     - cron: "30 3 * * *"
+    - cron: "17 7 * * *"
+    - cron: "47 9 * * *"
+    - cron: "17 12 * * *"
+    - cron: "37 13 * * *"
+    - cron: "47 15 * * *"
   workflow_dispatch:
     inputs:
       post_date:
-        description: "Optional date folder (YYYY-MM-DD). Leave empty for today (IST)."
+        description: "Post this date's folder now (YYYY-MM-DD). Leave empty for a normal run."
         required: false
         default: ""
+      dry_run:
+        description: "Only test, publish nothing"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 jobs:
-  publish:
+  wait:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            .github/scripts
+            antigravity-posts/**/caption.txt
+            antigravity-posts/**/.posted
+          sparse-checkout-cone-mode: false
+      - name: Wait until today's post is due
+        if: ${{ github.event.inputs.post_date == '' || github.event_name == 'schedule' }}
+        run: python3 .github/scripts/publish_carousel.py --wait
+
+  publish:
+    needs: wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # one at a time, always on the newest main, so a post cannot go out twice
+    concurrency:
+      group: antigravity-publish
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            .github
+            antigravity-posts
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Publish today's carousel via Windsor MCP
+      - name: Publish due post via Windsor
         env:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
           POST_DATE: ${{ github.event.inputs.post_date }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: python .github/scripts/publish_carousel.py
 
       - name: Commit .posted marker
+        if: always()
         run: |
           if [ -n "$(git status --porcelain antigravity-posts)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add antigravity-posts/**/.posted
-            git commit -m "Mark Instagram carousel as posted"
-            git push
+            git add antigravity-posts
+            git commit -m "Mark Instagram post as posted"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 10
+            done
+            exit 1
           fi
