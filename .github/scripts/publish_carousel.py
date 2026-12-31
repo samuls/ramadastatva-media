@@ -1,4 +1,5 @@
-"""Publish date-wise Instagram posts from antigravity-posts/<date>/ via Windsor.
+"""Publish date-wise Instagram posts from antigravity-posts/<date>/ (Instagram API when the
+SAMADHAN_IG_TOKEN secret exists, otherwise Windsor).
 
 A folder holds caption.txt plus either reel.mp4 (published as a Reel) or
 slide_*.jpg (published as a carousel). A post is due at its folder's IST time
@@ -11,6 +12,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -207,6 +209,58 @@ def call_publish(api_key: str, action: str, params: dict) -> dict:
     return result
 
 
+def graph(method: str, path: str, params: dict) -> dict:
+    """Instagram's own API. An "IG..." token belongs to graph.instagram.com."""
+    token = os.environ["IG_TOKEN"].strip()
+    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+    data = urllib.parse.urlencode({**params, "access_token": token})
+    url = f"https://{host}/v26.0/{path}"
+    if method == "GET":
+        req = urllib.request.Request(f"{url}?{data}")
+    else:
+        req = urllib.request.Request(url, data=data.encode(), method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode(errors="replace").replace(token, "***")
+        raise RuntimeError(f"{method} {path}: HTTP {exc.code}: {body[:400]}") from None
+
+
+def graph_publish(reel: bool, media: list[str], caption: str, dry_run: bool) -> dict | None:
+    user = "me" if os.environ["IG_TOKEN"].strip().startswith("IG") else IG_ACCOUNT_ID
+    name = graph("GET", user, {"fields": "username"}).get("username")
+    if name != "samadhan.nirali":
+        raise RuntimeError(f"The token belongs to @{name}, not @samadhan.nirali. Nothing was posted.")
+    if dry_run:
+        print(f"Instagram token OK for @{name}.")
+        return None
+
+    def wait_ready(cid: str) -> None:
+        for _ in range(90):
+            status = graph("GET", cid, {"fields": "status_code"}).get("status_code")
+            if status == "FINISHED":
+                return
+            if status in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram could not process the media ({status}).")
+            time.sleep(10)
+        raise RuntimeError("Instagram is still processing the media. Nothing was posted.")
+
+    if reel:
+        params = {"media_type": "REELS", "video_url": media[0], "caption": caption, "share_to_feed": "true"}
+    else:
+        children = [graph("POST", f"{user}/media", {"image_url": u, "is_carousel_item": "true"})["id"] for u in media]
+        for child in children:
+            wait_ready(child)
+        params = {"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption}
+    container = graph("POST", f"{user}/media", params)["id"]
+    wait_ready(container)
+    try:
+        return {"via": "instagram-api", "media_id": graph("POST", f"{user}/media_publish", {"creation_id": container})["id"]}
+    except Exception as exc:  # the post can be live even when this last call fails
+        raise UnknownOutcome(str(exc)) from None
+
+
 def publish(api_key: str, post_date: str, dry_run: bool) -> None:
     post_dir = ROOT / post_date
     posted_marker = post_dir / ".posted"
@@ -214,11 +268,13 @@ def publish(api_key: str, post_date: str, dry_run: bool) -> None:
     caption_file = post_dir / "caption.txt"
     caption = caption_file.read_text(encoding="utf-8").strip() if caption_file.exists() else ""
     reel = post_dir / "reel.mp4"
+    direct = bool(os.environ.get("IG_TOKEN", "").strip())  # else fall back to Windsor
 
     if reel.exists():
         kind, media = "reel", [f"{raw}/reel.mp4"]
-        link = upload_video(api_key, reel)
-        print(f"Reel {post_date}: video upload {'OK' if link else 'not available, using the GitHub link'}.")
+        link = None if direct else upload_video(api_key, reel)
+        if not direct:
+            print(f"Reel {post_date}: video upload {'OK' if link else 'not available, using the GitHub link'}.")
         action, params = "create_video_post", {"video_url": link or media[0], "caption": caption}
     else:
         slides = sorted(post_dir.glob("slide_*.jpg"))
@@ -228,6 +284,8 @@ def publish(api_key: str, post_date: str, dry_run: bool) -> None:
         action, params = "create_carousel_post", {"image_urls": media, "caption": caption}
 
     if dry_run:
+        if direct:
+            graph_publish(reel.exists(), media, caption, True)
         print(f"DRY RUN {post_date}: would publish a {kind} ({len(media)} file(s), caption {len(caption)} chars).")
         return
 
@@ -235,7 +293,10 @@ def publish(api_key: str, post_date: str, dry_run: bool) -> None:
     marker = {"post_date": post_date, "type": kind, "media_urls": media}
     unknown = None
     try:
-        marker["result"] = call_publish(api_key, action, params)
+        if direct:
+            marker["result"] = graph_publish(reel.exists(), media, caption, False)
+        else:
+            marker["result"] = call_publish(api_key, action, params)
     except UnknownOutcome as exc:
         # It may be live. Mark it, so that no later run can post it twice.
         unknown = marker["unknown_outcome"] = str(exc)
@@ -254,8 +315,8 @@ def main() -> int:
         return wait_for_today()
 
     api_key = os.environ.get("WINDSOR_API_KEY", "").strip()
-    if not api_key:
-        print("ERROR: WINDSOR_API_KEY secret is missing.", file=sys.stderr)
+    if not api_key and not os.environ.get("IG_TOKEN", "").strip():
+        print("ERROR: add the secret SAMADHAN_IG_TOKEN (or WINDSOR_API_KEY).", file=sys.stderr)
         return 1
 
     dry_run = os.environ.get("DRY_RUN", "").strip().lower() == "true"
@@ -279,7 +340,7 @@ def main() -> int:
             publish(api_key, day, dry_run)
         except Exception as exc:  # a red run makes GitHub email the owner
             failed += 1
-            print(f"FAILED {day}: {str(exc).replace(api_key, '***')}", file=sys.stderr)
+            print(f"FAILED {day}: {str(exc).replace(api_key or '\0', '***')}", file=sys.stderr)
     return 1 if failed else 0
 
 

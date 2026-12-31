@@ -66,8 +66,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish due post via Windsor
+      - name: Publish due post
         env:
+          IG_TOKEN: ${{ secrets.SAMADHAN_IG_TOKEN }}
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
           POST_DATE: ${{ github.event.inputs.post_date }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
