@@ -31,8 +31,8 @@ class UnknownOutcome(RuntimeError):
 
 
 def post_time(day: str) -> datetime:
-    """7:00 PM IST from 2 January 2027; 9:00 AM for the older folders."""
-    hour = 19 if day >= "2027-01-02" else 9
+    """7:00 PM IST from 1 January 2027; 9:00 AM for the older folders."""
+    hour = 19 if day >= "2027-01-01" else 9
     return datetime.strptime(day, "%Y-%m-%d").replace(hour=hour, tzinfo=IST)
 
 
