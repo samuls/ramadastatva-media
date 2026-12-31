@@ -1,17 +1,13 @@
 name: Auto-Post Instagram Carousel
 
+# Schedule is OFF: from 31 Dec 2026 vidIQ posts @samadhan.nirali on schedule.
+# Manual run only (needs a date).
+#
 # @samadhan.nirali: publishes antigravity-posts/<date>/ (carousel or reel.mp4)
 # at 7:00 PM IST. GitHub often starts scheduled runs hours late, so several runs
 # are planned: an early one waits until 7 PM, a late one catches up.
 
 on:
-  schedule:
-    - cron: "30 3 * * *"
-    - cron: "17 7 * * *"
-    - cron: "47 9 * * *"
-    - cron: "17 12 * * *"
-    - cron: "37 13 * * *"
-    - cron: "47 15 * * *"
   workflow_dispatch:
     inputs:
       post_date:
@@ -46,6 +42,7 @@ jobs:
 
   publish:
     needs: wait
+    if: ${{ github.event.inputs.post_date != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # one at a time, always on the newest main, so a post cannot go out twice
