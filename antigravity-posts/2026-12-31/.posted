@@ -1,0 +1,24 @@
+{
+  "post_date": "2026-12-31",
+  "type": "carousel",
+  "media_urls": [
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-31/slide_01.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-31/slide_02.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-31/slide_03.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-31/slide_04.jpg",
+    "https://raw.githubusercontent.com/samuls/ramadastatva-media/main/antigravity-posts/2026-12-31/slide_05.jpg"
+  ],
+  "result": {
+    "content": [
+      {
+        "text": "Error calling tool 'execute_action': Instagram write action failed for account 17841403896270316: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "error": "Error calling tool 'execute_action': Instagram write action failed for account 17841403896270316: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+    }
+  },
+  "published_at_utc": "2026-12-31T06:29:26.754395+00:00"
+}
