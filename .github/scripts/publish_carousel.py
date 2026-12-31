@@ -195,8 +195,12 @@ def call_publish(api_key: str, action: str, params: dict) -> dict:
     if "error" in call_resp:
         raise RuntimeError(f"MCP execute_action failed: {call_resp}")
     result = call_resp.get("result", {})
-    if result.get("isError"):
-        text = json.dumps(result, ensure_ascii=False)
+    text = json.dumps(result, ensure_ascii=False)
+    # Windsor can report a failure with isError=false, so look at the answer itself.
+    failed = result.get("isError") or (result.get("structuredContent") or {}).get("error") or "Error calling tool" in text
+    if not failed and "Published" not in text:
+        raise UnknownOutcome(text[:300])
+    if failed:
         if any(w in text.lower() for w in ("timeout", "timed out", "still processing")):
             raise UnknownOutcome(text[:300])
         raise RuntimeError(f"Instagram publish returned error: {text[:600]}")
